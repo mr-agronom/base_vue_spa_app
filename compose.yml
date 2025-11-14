@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+    frontend:
+        build: .
+        container_name: frontend
+        restart: unless-stopped
+        networks:
+            - shared
+        ports:
+            - "8080:80" # локально для теста, Caddy будет проксировать на порт 80 внутри сети
+
+networks:
+    shared:
+        external: true
+        name: back_default
